@@ -93,7 +93,7 @@ export function AppShell() {
           </span>
         </button>
 
-        <nav className={styles.tabs} role="tablist" aria-label="Secciones">
+        <div className={styles.tabs} role="tablist" aria-label="Secciones">
           {TABS.map((entry, index) => (
             <button
               key={entry.id}
@@ -110,7 +110,7 @@ export function AppShell() {
               )}
             </button>
           ))}
-        </nav>
+        </div>
 
         <div className={styles.actions}>
           <span className={`${styles.engine} ${styles[status]}`}>{engineLabel}</span>
