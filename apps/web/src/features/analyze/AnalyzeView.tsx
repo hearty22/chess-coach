@@ -26,6 +26,7 @@ import { pullReport, pushGame, pushReport } from "../../shared/games-api";
 import { useGameLibrary } from "./use-game-library";
 import { AnalysisBoard } from "./AnalysisBoard";
 import { EvalBar } from "./EvalBar";
+import { downloadPgn } from "./pgn-download";
 import { LibraryRail } from "./LibraryRail";
 import { MoveTable } from "./MoveTable";
 import { ReportSummary } from "./ReportSummary";
@@ -290,6 +291,17 @@ export function AnalyzeView({
   const selectedMove = selected;
   const canAnalyze = Boolean(game && gameId && engineStatus === "ready" && !analyzing);
 
+  function exportPgnFile(): void {
+    if (!game) return;
+    downloadPgn({
+      moves: game.moves,
+      white: players.white,
+      black: players.black,
+      playedAt: finishedAt,
+      result: game.result,
+    });
+  }
+
   if (!game) {
     return (
       <section className={styles.emptyPage}>
@@ -380,6 +392,14 @@ export function AnalyzeView({
             <span className={styles.resultBadge}>{formatResult(game.result)}</span>
             <span>{game.moves.length} jugadas</span>
             <span>{playerColor === "white" ? "Blancas" : "Negras"}</span>
+            <button
+              type="button"
+              className={styles.secondary}
+              onClick={exportPgnFile}
+              aria-label="Exportar la partida en PGN"
+            >
+              Exportar PGN
+            </button>
           </div>
         </header>
 
