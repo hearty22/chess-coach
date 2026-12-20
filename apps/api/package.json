@@ -23,7 +23,7 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.119",
     "@ai-sdk/deepseek": "^3.0.101",
-    "@ai-sdk/google": "^4.0.138",
+    "@ai-sdk/google": "^4.0.144",
     "@ai-sdk/openai": "^4.0.133",
     "@fastify/cookie": "^11.1.6",
     "@fastify/cors": "^11.4.3",
