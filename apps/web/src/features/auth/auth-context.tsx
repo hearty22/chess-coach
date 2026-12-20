@@ -4,12 +4,14 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 
 import { fetchSession, logoutRequest, type SessionUser } from "./auth-client";
 import { reportRepository } from "../../shared/db";
+import { onUnauthorized } from "../../shared/unauthorized";
 
 interface AuthValue {
   user: SessionUser | null;
@@ -23,6 +25,23 @@ const AuthContext = createContext<AuthValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const userRef = useRef<SessionUser | null>(null);
+
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
+
+  const endSession = useCallback(async () => {
+    if (userRef.current) {
+      userRef.current = null;
+      // Los reportes guardados pertenecen al usuario que pierde la sesión.
+      await reportRepository.clear().catch(() => undefined);
+    }
+    setUser(null);
+  }, []);
+
+  // Un 401 ya terminó la sesión: limpiar los datos locales sin otro logout.
+  useEffect(() => onUnauthorized(() => void endSession()), [endSession]);
 
   const refresh = useCallback(async () => {
     const session = await fetchSession();
@@ -46,13 +65,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     await logoutRequest().catch(() => undefined);
-    // Los reportes guardados pertenecen al usuario que cierra sesión. Las
-    // partidas anónimas del dispositivo no pasan por logout.
-    if (user) {
-      await reportRepository.clear().catch(() => undefined);
-    }
-    setUser(null);
-  }, [user]);
+    await endSession();
+  }, [endSession]);
 
   const value = useMemo<AuthValue>(
     () => ({ user, loading, refresh, logout }),

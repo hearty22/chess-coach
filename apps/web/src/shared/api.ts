@@ -1,6 +1,8 @@
 import { apiErrorSchema } from "@hearty22/chess-contracts";
 import type { z } from "zod";
 
+import { notifyUnauthorized } from "./unauthorized";
+
 export const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
 export function apiUrl(path: string): string {
@@ -37,11 +39,15 @@ export async function apiFetch(path: string, init: RequestInit = {}): Promise<Re
     }
   }
 
-  return fetch(apiUrl(path), {
+  const response = await fetch(apiUrl(path), {
     credentials: "include",
     ...init,
     headers,
   });
+  if (response.status === 401) {
+    notifyUnauthorized();
+  }
+  return response;
 }
 
 /** Error de API con status HTTP, mensaje y issues de validación opcionales. */
