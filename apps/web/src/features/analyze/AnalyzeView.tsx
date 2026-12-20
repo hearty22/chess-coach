@@ -93,6 +93,7 @@ export function AnalyzeView({
   const [players, setPlayers] = useState<{ white?: string; black?: string }>({});
   const [finishedAt, setFinishedAt] = useState<string | null>(null);
   const [playerColor, setPlayerColor] = useState<Color>("white");
+  const [orientation, setOrientation] = useState<Color>("white");
   const [source, setSource] = useState<"played" | "imported">("imported");
   const [report, setReport] = useState<GameReport | null>(null);
   const [selectedPly, setSelectedPly] = useState<number | null>(null);
@@ -142,6 +143,7 @@ export function AnalyzeView({
     setPlayers({ white: meta.white, black: meta.black });
     setFinishedAt(record.finishedAt);
     setPlayerColor(record.playerColor);
+    setOrientation(record.playerColor);
     setSource(record.levelId === "imported" ? "imported" : "played");
     setReport(null);
     setSelectedPly(null);
@@ -388,7 +390,7 @@ export function AnalyzeView({
           <div className={styles.boardColumn}>
             <AnalysisBoard
               fen={displayFen}
-              orientation={playerColor}
+              orientation={orientation}
               whiteName={players.white}
               blackName={players.black}
               bestUci={selectedMove?.bestUci}
@@ -416,6 +418,15 @@ export function AnalyzeView({
                 disabled={!report}
               >
                 ⏭
+              </button>
+              <button
+                type="button"
+                aria-label="Girar tablero"
+                onClick={() =>
+                  setOrientation((current) => (current === "white" ? "black" : "white"))
+                }
+              >
+                ⇅
               </button>
             </div>
 
