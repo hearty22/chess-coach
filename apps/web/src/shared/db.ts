@@ -55,6 +55,7 @@ export interface ReportRepository {
   save(entry: SavedReport): Promise<void>;
   get(gameId: string): Promise<SavedReport | null>;
   list(): Promise<SavedReport[]>;
+  clear(): Promise<void>;
 }
 
 export interface SecretRepository {
@@ -201,6 +202,10 @@ export class DexieReportRepository implements ReportRepository {
   async list(): Promise<SavedReport[]> {
     return this.database.reports.orderBy("createdAt").reverse().toArray();
   }
+
+  async clear(): Promise<void> {
+    await this.database.reports.clear();
+  }
 }
 
 export class MemoryReportRepository implements ReportRepository {
@@ -218,6 +223,10 @@ export class MemoryReportRepository implements ReportRepository {
     return [...this.entries.values()].sort((left, right) =>
       right.createdAt.localeCompare(left.createdAt),
     );
+  }
+
+  async clear(): Promise<void> {
+    this.entries.clear();
   }
 }
 

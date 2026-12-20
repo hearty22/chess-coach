@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import { fetchSession, logoutRequest, type SessionUser } from "./auth-client";
+import { reportRepository } from "../../shared/db";
 
 interface AuthValue {
   user: SessionUser | null;
@@ -45,8 +46,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     await logoutRequest().catch(() => undefined);
+    // Los reportes guardados pertenecen al usuario que cierra sesión. Las
+    // partidas anónimas del dispositivo no pasan por logout.
+    if (user) {
+      await reportRepository.clear().catch(() => undefined);
+    }
     setUser(null);
-  }, []);
+  }, [user]);
 
   const value = useMemo<AuthValue>(
     () => ({ user, loading, refresh, logout }),
