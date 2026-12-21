@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
-import { ApiError, expectOk, parseResponse } from "./api";
+import { ApiError, apiFetch, expectOk, parseResponse } from "./api";
+import { onUnauthorized } from "./unauthorized";
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -63,5 +64,42 @@ describe("expectOk", () => {
     await expect(
       expectOk(json({ error: "La partida ya existe" }, 409), "fallback"),
     ).rejects.toMatchObject({ status: 409, message: "La partida ya existe" });
+  });
+});
+
+describe("apiFetch", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  function stubUnauthorized(): void {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(null, { status: 401 })),
+    );
+  }
+
+  it("cierra la sesión ante un 401 por defecto", async () => {
+    stubUnauthorized();
+    const listener = vi.fn();
+    const off = onUnauthorized(listener);
+    try {
+      await apiFetch("/api/games");
+    } finally {
+      off();
+    }
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it("no cierra la sesión si el caller desactiva el handler", async () => {
+    stubUnauthorized();
+    const listener = vi.fn();
+    const off = onUnauthorized(listener);
+    try {
+      await apiFetch("/api/coach", {}, { endSessionOn401: false });
+    } finally {
+      off();
+    }
+    expect(listener).not.toHaveBeenCalled();
   });
 });

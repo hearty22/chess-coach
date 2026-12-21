@@ -27,24 +27,29 @@ export async function askCoach(input: {
   history?: CoachHistoryEntry[];
   signal?: AbortSignal;
 }): Promise<CoachResponse> {
-  const response = await apiFetch("/api/coach", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      ...(input.apiKey ? { "x-coach-key": input.apiKey } : {}),
+  const response = await apiFetch(
+    "/api/coach",
+    {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        ...(input.apiKey ? { "x-coach-key": input.apiKey } : {}),
+      },
+      body: JSON.stringify({
+        provider: input.provider,
+        model: input.model,
+        reasoning: input.reasoning,
+        report: input.report,
+        plies: input.plies,
+        language: "es",
+        ...(input.question ? { question: input.question } : {}),
+        ...(input.history ? { history: input.history } : {}),
+      }),
+      ...(input.signal ? { signal: input.signal } : {}),
     },
-    body: JSON.stringify({
-      provider: input.provider,
-      model: input.model,
-      reasoning: input.reasoning,
-      report: input.report,
-      plies: input.plies,
-      language: "es",
-      ...(input.question ? { question: input.question } : {}),
-      ...(input.history ? { history: input.history } : {}),
-    }),
-    ...(input.signal ? { signal: input.signal } : {}),
-  });
+    // Un 401 acá es la key del proveedor que falta, no una sesión vencida.
+    { endSessionOn401: false },
+  );
 
   return parseResponse(response, coachResponseSchema, "El coach no pudo responder");
 }

@@ -19,12 +19,25 @@ export function readCookie(name: string): string | null {
   return null;
 }
 
+export interface ApiFetchOptions {
+  /**
+   * Por defecto un 401 se trata como sesión terminada. Los endpoints donde un
+   * 401 significa otra cosa (falta la key del coach, credenciales inválidas en
+   * el login) pueden desactivarlo.
+   */
+  endSessionOn401?: boolean;
+}
+
 /**
  * Fetch contra la API con cookies de sesión y CSRF automático en métodos
  * unsafe. En desarrollo y producción el navegador pega a `/api` del mismo
  * origen; Vite y nginx/Vercel hacen de proxy.
  */
-export async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
+export async function apiFetch(
+  path: string,
+  init: RequestInit = {},
+  options: ApiFetchOptions = {},
+): Promise<Response> {
   const headers = new Headers(init.headers);
   const method = (init.method ?? "GET").toUpperCase();
 
@@ -44,7 +57,7 @@ export async function apiFetch(path: string, init: RequestInit = {}): Promise<Re
     ...init,
     headers,
   });
-  if (response.status === 401) {
+  if (response.status === 401 && options.endSessionOn401 !== false) {
     notifyUnauthorized();
   }
   return response;
