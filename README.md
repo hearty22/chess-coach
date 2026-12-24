@@ -62,19 +62,20 @@ pnpm install
 
 ## Scripts
 
-| Command            | What it does                   |
-| ------------------ | ------------------------------ |
-| `pnpm dev`         | Web on `http://localhost:5173` |
-| `pnpm dev:web`     | Web only                       |
-| `pnpm build`       | Build packages and web         |
-| `pnpm preview`     | Serve the web build            |
-| `pnpm typecheck`   | TypeScript in every package    |
-| `pnpm lint`        | ESLint                         |
-| `pnpm test`        | Vitest in every package        |
-| `pnpm arch:check`  | Enforced boundaries and layers |
-| `pnpm check`       | Full pipeline                  |
-| `pnpm docker:up`   | Web + API with Docker          |
-| `pnpm docker:down` | Stop containers                |
+| Command              | What it does                     |
+| -------------------- | -------------------------------- |
+| `pnpm dev`           | Web on `http://localhost:5173`   |
+| `pnpm dev:web`       | Web only                         |
+| `pnpm build`         | Build packages and web           |
+| `pnpm preview`       | Serve the web build              |
+| `pnpm typecheck`     | TypeScript in every package      |
+| `pnpm lint`          | ESLint                           |
+| `pnpm test`          | Vitest in every package          |
+| `pnpm test:coverage` | Coverage report in every package |
+| `pnpm arch:check`    | Enforced boundaries and layers   |
+| `pnpm check`         | Full pipeline                    |
+| `pnpm docker:up`     | Web + API with Docker            |
+| `pnpm docker:down`   | Stop containers                  |
 
 ## Environment variables
 

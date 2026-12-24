@@ -23,13 +23,15 @@
     "pretypecheck": "pnpm --filter @hearty22/chess-core build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@hearty22/chess-core": "workspace:*",
+    "@vitest/coverage-v8": "^5.1.2",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

@@ -12,10 +12,12 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "eval": "tsx scripts/eval-coach.ts",
     "predev": "pnpm --filter @hearty22/chess-core build && pnpm --filter @hearty22/chess-contracts build",
     "pretypecheck": "pnpm --filter @hearty22/chess-core build && pnpm --filter @hearty22/chess-contracts build",
     "pretest": "pnpm --filter @hearty22/chess-core build && pnpm --filter @hearty22/chess-contracts build",
+    "pretest:coverage": "pnpm --filter @hearty22/chess-core build && pnpm --filter @hearty22/chess-contracts build",
     "prebuild": "pnpm --filter @hearty22/chess-core build && pnpm --filter @hearty22/chess-contracts build",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate"
@@ -39,6 +41,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "drizzle-kit": "^0.31.11",
     "tsup": "^9.0.0",
     "tsx": "^4.23.16",
