@@ -17,7 +17,8 @@ pnpm lint
 pnpm arch:check
 pnpm build
 pnpm dev          # web only
-pnpm --filter @hearty22/chess-api dev
+pnpm dev:api      # API only
+pnpm dev:all      # web + API
 ```
 
 Database tests need Postgres: `docker compose up -d db` and `DATABASE_URL=postgres://postgres:postgres@localhost:5432/chesscoach`.

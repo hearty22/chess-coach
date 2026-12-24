@@ -23,6 +23,7 @@ docker compose up -d db
 pnpm --filter @hearty22/chess-api db:migrate
 pnpm --filter @hearty22/chess-api dev   # API on http://localhost:3001
 pnpm dev                                # web on http://localhost:5173
+# Or both at once: pnpm dev:all
 ```
 
 The web dev server proxies `/api` to the API, so no `VITE_API_URL` is needed in development.
