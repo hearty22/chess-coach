@@ -21,6 +21,8 @@
     "arch:report": "depcruise packages --config .dependency-cruiser.cjs --output-type text",
     "dev": "pnpm --filter @hearty22/chess-web dev",
     "dev:web": "pnpm --filter @hearty22/chess-web dev",
+    "dev:api": "pnpm --filter @hearty22/chess-api dev",
+    "dev:all": "pnpm --parallel --filter @hearty22/chess-web --filter @hearty22/chess-api dev",
     "preview": "pnpm --filter @hearty22/chess-web preview",
     "check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm arch:check && pnpm --filter @hearty22/chess-web verify:assets && pnpm test && pnpm build",
     "docker:up": "docker compose up --build",

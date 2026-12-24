@@ -66,6 +66,8 @@ pnpm install
 | -------------------- | -------------------------------- |
 | `pnpm dev`           | Web on `http://localhost:5173`   |
 | `pnpm dev:web`       | Web only                         |
+| `pnpm dev:api`       | API on `http://localhost:3001`   |
+| `pnpm dev:all`       | Web + API together               |
 | `pnpm build`         | Build packages and web           |
 | `pnpm preview`       | Serve the web build              |
 | `pnpm typecheck`     | TypeScript in every package      |
