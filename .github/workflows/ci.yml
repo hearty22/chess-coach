@@ -41,5 +41,14 @@ jobs:
       - run: pnpm lint
       - run: pnpm arch:check
       - run: pnpm --filter @hearty22/chess-web verify:assets
-      - run: pnpm test
+      - run: pnpm test:coverage
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: |
+            apps/*/coverage
+            packages/*/coverage
+          if-no-files-found: ignore
       - run: pnpm build

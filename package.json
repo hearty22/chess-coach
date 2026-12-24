@@ -15,6 +15,7 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",
     "test": "pnpm -r test",
+    "test:coverage": "pnpm -r test:coverage",
     "build": "pnpm -r build",
     "arch:check": "depcruise packages apps --config .dependency-cruiser.cjs",
     "arch:report": "depcruise packages --config .dependency-cruiser.cjs --output-type text",
